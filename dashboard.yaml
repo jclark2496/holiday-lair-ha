@@ -10585,7 +10585,7 @@ views:
       .sub-min { margin-top:3px; font-size:15px; line-height:1.2; font-weight:450; color:var(--hl-mute); }
       @media (max-width:380px) { .minimal-head { gap:10px; } .title-min { font-family:Grandstander, -apple-system, system-ui, sans-serif; font-size:27px; } .sub-min { font-size:13.75px; } .back-accent { width:40px; height:40px; } }
 
-      .minimal-head.jill .back-accent {
+      .minimal-head.alt .back-accent {
         background:var(--hl-card);
         border:1px solid var(--hl-chip);
       }
