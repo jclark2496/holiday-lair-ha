@@ -1,0 +1,56 @@
+# Holiday Lair helpers. Copy to /config/packages/ and make sure configuration.yaml has:
+#   homeassistant:
+#     packages: !include_dir_named packages
+# Then restart Home Assistant. Rename the entity IDs below to match yours (or run tools/rename.py on this file too).
+
+input_select:
+  # Which speaker the Music pop-up controls. Each option must match an "o" value in the Music pop-up's room list.
+  music_room:
+    name: Holiday Lair music room
+    icon: mdi:speaker
+    options: [Ceiling, Living Room, Family, Patio, Pool, Gym, Bedroom, Guest, Bedroom Patio, Portable, Pool + Patio, Pool + Family]
+  # Which camera fills the large live view in the Cameras pop-up. Must match the "o" values in its camera list.
+  mobile_camera_feed:
+    name: Holiday Lair camera feed
+    icon: mdi:cctv
+    options: [Front, Doorbell, Driveway, Pool East, Pool West, North Front, North Back, South, Backyard, Bedroom]
+
+script:
+  # The Alarm favorite on the home screen: disarmed -> armed home, anything else -> disarmed.
+  alarm_toggle_home:
+    alias: Holiday Lair alarm toggle
+    icon: mdi:shield-home
+    sequence:
+      - if:
+          - condition: state
+            entity_id: alarm_control_panel.home_alarm
+            state: disarmed
+        then:
+          - action: alarm_control_panel.alarm_arm_home
+            target: {entity_id: alarm_control_panel.home_alarm}
+        else:
+          - action: alarm_control_panel.alarm_disarm
+            target: {entity_id: alarm_control_panel.home_alarm}
+
+  # The Chill button on the Lights pop-up. Point it at your own scene or lights.
+  chill_mode:
+    alias: Holiday Lair chill
+    icon: mdi:sofa-outline
+    sequence:
+      - action: scene.turn_on
+        target: {entity_id: scene.chill}
+
+  # The holiday button for the garden trees on the Scenes pop-up.
+  garden_trees_holiday:
+    alias: Holiday Lair garden trees holiday colors
+    icon: mdi:pine-tree
+    sequence:
+      - action: light.turn_on
+        target: {entity_id: light.garden_trees}
+        data: {rgb_color: [229, 56, 59], brightness_pct: 80}
+
+# The greeting and clocks refresh from sensor.time_date. Add it once under Settings > Devices & services >
+# Add integration > Time & Date (choose "Time & date"), or keep the line below on older versions:
+# sensor:
+#   - platform: time_date
+#     display_options: [time_date]

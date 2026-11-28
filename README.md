@@ -1,80 +1,104 @@
-# Holiday Lair
+<h1 id="holiday-lair">
+  <img src="docs/cover.jpg" alt="Holiday Lair on five phones: the home screen with a decorated pine under a winter moon, the Lights sheet with a string-light banner, the Holiday trees sheet with a snowy cabin, Cameras and Music, all in pine green and gold">
+</h1>
 
-<a id="why-holiday-lair"></a>
+**Holiday Lair is a phone dashboard for Home Assistant, dressed for the holidays.** A decorated pine glows under a winter moon at the top of the home screen, with the house summed up in one line beneath it: “Doors locked, alarm off, 7 lights on.” Tap the Holiday tile to light the trees. Lights, security, climate, music, scenes and cameras each slide up as a sheet with string lights across the top.
 
-Turn on the tree, run your Cozy scene, and check the door locks from one Home Assistant screen. Holiday Lair pairs your own devices and scenes with a pine-green dashboard and original snowy cabin artwork for the Companion app or a portrait kiosk tablet.
+It's my everyday dashboard, [Waterline](https://github.com/jclark2496/waterline-ha), in pine green and gold for December. It's rebuilt around a sample home so you can drop in your own devices.
 
-[Set up Holiday Lair](#quickstart) · [Browse the screens](#a-look-around)
+**[Set it up](#quickstart)** · [What's on each screen](#whats-on-each-screen) · [Holiday automations](#holiday-automations) · [Full setup guide](SETUP.md)
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-24543B)](LICENSE)
-[![Home Assistant 2026.10+](https://img.shields.io/badge/Home_Assistant-2026.10%2B-24543B)](#requirements)
-[![HACS frontend cards required](https://img.shields.io/badge/HACS-frontend_cards_required-B78A36)](#requirements)
+> **Looking for the original cabin dashboard?** Holiday Lair 1.0, with the snowy cabin header and Holiday Pine theme, is still available as the [v1.0 release](https://github.com/jclark2496/holiday-lair-ha/tree/v1.0).
 
-<a href="docs/screenshot-home.png"><img src="docs/screenshot-home.png" alt="Holiday Lair home screen with a snowy cabin, home status, scene buttons, and a gold Tree toggle" width="218"></a>
+## What's on each screen
 
-## What it can do
+| Screen | What you can do |
+| --- | --- |
+| **Home** | A greeting with your first name over the glowing pine. One line sums up the doors, the alarm and how many lights are on, and a card shows the outside and inside temperatures. Six favorites: Cameras, Holiday (how many trees are lit), Alarm, Voice, Doors and Scenes. Below are room tiles with a power button each and a bar showing what's playing. |
+| **Holiday trees** | A snowy cabin over a list of every tree, with All trees at the top. Tap one to switch it, or use All trees for the lot. |
+| **Lights** | Chill, Sleep and Party. Four room tiles that count their lights ("2 of 3 on"). More lights for bedrooms, halls, offices and dining. **On now** lists every light that's on with a brightness slider. A light you just switched off stays there for five minutes, so a wrong tap is easy to undo. |
+| **A room** | A photo of the room, an All switch, and a slider for each light. |
+| **Security** | Disarm, arm Home or arm Away. Both locks with their battery level. Every door with when it last opened or closed. Smoke, CO, glass break and water leak sensors in one row, and a list of sensor batteries that are running low. |
+| **Climate** | Two thermostats with separate heat-to and cool-to setpoints and mode buttons. Air quality for two rooms. |
+| **Music** | Album art, playback controls and volume. Tap speakers to add them to the group or take them out, and hold one to move the music there. Start a playlist on whatever is selected. |
+| **Scenes** | Moods that show when each was last used, holiday color scenes for each outdoor light, and whole-house buttons. |
+| **Cameras** | One large view over nine thumbnails, each with its latest detection ("Person · Now"). Tap a thumbnail to make it the large view. Quick buttons for the porch, driveway, floodlight, patio and front door. |
 
-- **Home and voice.** A greeting changes with the time of day. See the outdoor temperature, alarm state, and how many available doors are locked. Run Cozy, Party, or Night from the scene buttons. The Tree toggle and Talk to Assist are on the same screen.
-- **Room and outdoor lights.** Dim individual lights in the Living Room and Kitchen. The Lights view also has separate toggles for the tree and porch.
-- **Security.** Tap the home status strip to open Security. **Disarm, Home, and Away send real alarm commands when connected.** If your panel requires a code, hold an alarm button to open its dialog. Tapping a door tile opens its lock dialog, where you can operate the physical lock.
-- **Music and climate.** Control the main player or open either speaker’s details. Check the current temperature, set a target, or select a supported HVAC mode.
-- **Holiday automations.** Two optional blueprints can schedule the lights or play your own sound clip when the tree turns on. [Configure the blueprints](SETUP.md#6-optional-blueprints)
-- **Kiosk navigation.** Kiosk Mode hides the header and sidebar on mobile. The gear opens a menu with shortcuts to Home, Settings, and standard navigation.
+The tab bar opens Lights, Security, Music and More. Kiosk Mode hides Home Assistant's header, and the button in the top-right corner gets it back. Holiday Lair is dark green whether the phone is in light or dark mode.
+
+<details>
+<summary>See every screen</summary>
+
+| | | |
+| --- | --- | --- |
+| <img src="docs/screens/home.jpg" width="220" alt="Home screen: greeting for Alex over a decorated pine and moon, status line, temperatures, favorites and rooms"> | <img src="docs/screens/trees.jpg" width="220" alt="Holiday trees sheet: snowy cabin painting over All trees and four tree switches"> | <img src="docs/screens/lights.jpg" width="220" alt="Lights sheet with a string-light banner, scene buttons, room tiles and the On now list"> |
+| <img src="docs/screens/lights-living-room.jpg" width="220" alt="Living Room sheet with a holiday-decorated room photo and light sliders"> | <img src="docs/screens/security.jpg" width="220" alt="Security sheet: alarm, locks, doors and safety sensors in green and gold"> | <img src="docs/screens/climate.jpg" width="220" alt="Climate sheet: two thermostats and air quality"> |
+| <img src="docs/screens/music.jpg" width="220" alt="Music sheet: album art, controls, speakers and playlists"> | <img src="docs/screens/scenes.jpg" width="220" alt="Scenes sheet: moods and outdoor holiday color scenes"> | <img src="docs/screens/cameras.jpg" width="220" alt="Cameras sheet: a large view over nine thumbnails with detection badges"> |
+
+</details>
+
+The screenshots come from a test instance with sample devices and a made-up user called Alex. All of the artwork is original. The pine, the string lights and the snowy cabin are illustrations made for this project, and the room photos and camera images are AI-generated stand-ins, not a real house.
 
 ## Requirements
 
-The template targets Home Assistant **2026.10 or newer** and requires [HACS](https://hacs.xyz/) with these five frontend extensions. The author tested on **2026.11.2** with demo entities in a phone-sized browser. Physical-phone and other-version testing is still pending.
+- Home Assistant **2026.10 or newer**. Tested on 2026.11.2.
+- These frontend cards, installed through [HACS](https://hacs.xyz/):
 
-| Install through HACS | Used for |
-| --- | --- |
-| [button-card](https://github.com/custom-cards/button-card) | Scene buttons, status strip, and navigation tiles |
-| [Mushroom](https://github.com/piitaya/lovelace-mushroom) | Room lighting and brightness sliders |
-| [card-mod](https://github.com/thomasloven/lovelace-card-mod) | Card styling |
-| [layout-card](https://github.com/thomasloven/lovelace-layout-card) | Centered phone layout |
-| [Kiosk Mode](https://github.com/NemesisRE/kiosk-mode) | Hide or restore standard navigation |
+| Card | Used for | Tested version |
+| --- | --- | --- |
+| [button-card](https://github.com/custom-cards/button-card) | Nearly every tile, header and list row | 7.0.1 |
+| [Bubble Card](https://github.com/Clooos/Bubble-Card) | The pop-up sheets | 3.4.3 |
+| [Mushroom](https://github.com/piitaya/lovelace-mushroom) | Light sliders and speaker volume | 5.3.0 |
+| [layout-card](https://github.com/thomasloven/lovelace-layout-card) | The phone-width grid | 2.4.7 |
+| [card-mod](https://github.com/thomasloven/lovelace-card-mod) | Styling, plus `custom:mod-card` | 4.2.1 |
+| [auto-entities](https://github.com/thomasloven/lovelace-auto-entities) | The On now list | 1.16.1 |
+| [state-switch](https://github.com/thomasloven/lovelace-state-switch) | Swapping the volume slider per speaker | 1.9.6 |
+| [Kiosk Mode](https://github.com/NemesisRE/kiosk-mode) | Hiding the header on phones | 16.0.0 |
+
+Optional: [Music Assistant](https://music-assistant.io/), for playlists and moving music between speakers. Without it, play, pause, skip and volume still work.
 
 ## Quickstart
 
-1. **Install the five extensions** through HACS and refresh your browser or Companion app.
-2. **Load the theme.** Copy [holiday-pine.yaml](themes/holiday-pine.yaml) into `/config/themes/`. Check that Home Assistant loads that directory. Restart after first enabling themes, or run `frontend.reload_themes` to refresh an existing setup.
-3. **Copy the artwork** from [assets](assets/) into `/config/www/holiday-lair/`. Restart Home Assistant once if you just created `www/`.
-4. **Create a new dashboard** in Settings → Dashboards and give it the URL `holiday-lair`.
-5. **Connect your devices.** Replace the [18 placeholder entity IDs](SETUP.md#5-replace-the-placeholders) in a copy of [dashboard.yaml](dashboard.yaml) and remove unused tiles. Paste your edited YAML into the new dashboard’s **Raw configuration editor** and save.
-6. **Check the home screen.** Open `/holiday-lair/home`. You should see the snowy cabin and the status strip. Tap **Lights → Living Room** and check the light cards against your devices before trying their controls.
+1. **Install the eight cards** above in HACS, then refresh the app or browser.
+2. **Add the helpers.** Copy [`packages/holiday-lair.yaml`](packages/holiday-lair.yaml) to `/config/packages/` and restart. It adds the two dropdowns the Music and Cameras sheets use, and the three scripts behind the Alarm, Chill and garden-tree buttons.
+3. **Copy the artwork.** Put everything in [`www/holiday-lair/`](www/holiday-lair/) in `/config/www/holiday-lair/`. That's the pine, the banner, the cabin and four room photos.
+4. **Point it at your devices.** Copy [`entities.yaml`](entities.yaml) to `my-entities.yaml` and write your own entity ID after each colon. List anything you don't have under `remove:`. Then run:
+   ```bash
+   python3 tools/rename.py my-entities.yaml dashboard.yaml > my-dashboard.yaml
+   ```
+5. **Create the dashboard.** Go to **Settings → Dashboards → Add dashboard → New dashboard from scratch**, with the URL `holiday-lair`. Open it, then choose **Edit → ⋮ → Raw configuration editor**. Paste `my-dashboard.yaml` and save.
 
-The [full setup guide](SETUP.md) includes the theme configuration, every placeholder, tested card versions, and blueprint installation. To use another dashboard URL, change the navigation paths in the YAML and keep the artwork paths under `/local/holiday-lair/`.
+Open `/holiday-lair/home` on your phone. [SETUP.md](SETUP.md) walks through each step.
 
-## A look around
+## Holiday automations
 
-These screenshots come from a phone-sized browser on a test Home Assistant instance with demo entities. Select an image to see it at full size.
+Two optional blueprints are in [`blueprints/automation/holiday_lair/`](blueprints/automation/holiday_lair/):
 
-| Home | Living Room | Music |
-| --- | --- | --- |
-| [![Greeting, status strip, and scenes](docs/screenshot-home.png)](docs/screenshot-home.png) | [![Overhead, lamp, accent, and tree light controls](docs/screenshot-living-room.png)](docs/screenshot-living-room.png) | [![Media player and two speaker shortcuts](docs/screenshot-music.png)](docs/screenshot-music.png) |
-
-## One design decision
-
-Every view selects the dark Holiday Pine theme, even when the phone uses light mode. The Mushroom light cards also set their label colors explicitly so you can still read “Lamp” against the pine-green surface. On the test instance the label kept a contrast ratio of 10.7:1 in both browser modes. All current text pairs checked by the palette script also meet the 4.5:1 WCAG AA threshold for normal text. [Theme](themes/holiday-pine.yaml) · [Contrast measurements](SETUP.md#contrast-check)
+- **[Holiday lights schedule](blueprints/automation/holiday_lair/holiday_lights_schedule.yaml).** It turns a light or group on at sunset (with an offset) or at a set time, and off when you say. Choose an on/off helper to pause it. Switch the helper off in January and the schedule waits for next year.
+- **[Sound when the tree turns on](blueprints/automation/holiday_lair/tree_light_sound.yaml).** Pick the tree light, a speaker, a volume and a short clip from **My media**. No audio is included, so use a clip you own or have permission to use.
 
 ## Make it yours
 
-- **Rooms and scenes.** Change the room titles, button names, and entity IDs in the dashboard YAML. For example, replace `light.tree_lights` with your tree’s light or light group. Keep the alarm action names when changing the alarm entity.
-- **Colors and art.** Edit [the theme](themes/holiday-pine.yaml) and reload themes to try a new palette. The [contrast script](tools/contrast.py) prints ratios for the built-in palette and a low-contrast example from an earlier version. Run it with `python3 tools/contrast.py`. To change the cabin, pines, string lights, stars, or snow, replace the SVGs in `/config/www/holiday-lair/`. Keep their filenames or update the corresponding `/local/holiday-lair/` paths in the dashboard YAML.
-- **Schedule the lights.** The optional [holiday lights blueprint](blueprints/automation/holiday_lair/holiday_lights_schedule.yaml) turns a chosen light on at sunset (with an optional offset) or at a fixed time, and off at the time you set. Select a toggle helper to pause the schedule after the holidays.
-- **Bring your own sound clip.** The download includes the automation. You supply the audio file. Put a clip you own or have permission to use in `/media`. In the optional [tree-light sound blueprint](blueprints/automation/holiday_lair/tree_light_sound.yaml), choose the light, speaker, and clip under **My media**. On supported speakers you can set the volume and play the clip as an announcement.
+- **Rename rooms and scenes** under `labels:` in `my-entities.yaml`.
+- **Fewer trees, cameras, doors or speakers.** List them under `remove:`. They disappear from every screen and count.
+- **Artwork.** Replace any file in `/config/www/holiday-lair/` and keep its name. `hero.jpg` shows behind the greeting with its subject on the right. `banner.jpg` runs across the top of every sheet. `trees.jpg` heads the Holiday trees sheet.
+- **Colors and fonts.** The palette is a set of `--hl-*` variables at the top of the greeting card. The headings use Grandstander and the body text uses Hanken Grotesk, both from Google Fonts.
+- **After the holidays.** Switch to [Waterline](https://github.com/jclark2496/waterline-ha), which uses the same entity IDs and helpers. Your `my-entities.yaml` works with both, and one helpers package covers both.
 
-## Troubleshooting
+## FAQ
 
-**How do I get the header and sidebar back?** Open the gear menu and choose **Show standard navigation**, or open `/holiday-lair/home?disable_km` on your Home Assistant instance.
+**A tile says "Custom element doesn't exist."** One of the eight cards isn't installed or loaded. Check HACS, then clear the Companion app's frontend cache under **Settings → Companion app → Debugging**.
 
-**Why does a card say “Custom element doesn’t exist”?** Check that its HACS extension is installed and listed as a dashboard resource, then hard-refresh. In the Companion app, use **Settings → Companion app → Debugging → Reset frontend cache**.
+**How do I get Home Assistant's menus back?** Tap the button in the top-right corner of the home screen, or add `?disable_km` to the URL.
 
-**Why do the theme colors look wrong?** Check that the theme file is in `/config/themes/` and that `configuration.yaml` loads that directory. Run `frontend.reload_themes` under **Developer tools → Actions**. Every dashboard view already selects `holiday-pine`. [Theme setup](SETUP.md#2-theme)
+**The pine or the banners don't show.** Check that the images are in `/config/www/holiday-lair/`, then open `/local/holiday-lair/hero.jpg` in a browser.
+
+**A light I turned off is still under On now.** That's on purpose, and it drops off after five minutes.
 
 ## Credits and license
 
-Holiday Lair is by **Jason Clark**. The dashboard layout, theme, original artwork, and blueprints are free to use and adapt under the [MIT License](LICENSE). Thanks to the maintainers of button-card, Mushroom, card-mod, layout-card, and Kiosk Mode. Each extension is distributed separately under its own license.
+[MIT License](LICENSE). The artwork in `www/holiday-lair/` is original and covered by the same license. Thanks to the authors of button-card, Bubble Card, Mushroom, layout-card, card-mod, auto-entities, state-switch and Kiosk Mode. Their cards are installed separately and keep their own licenses.
 
-Holiday Lair is a generic holiday theme. It is not affiliated with or endorsed by Home Assistant, the Open Home Foundation, or any card author, film, book or brand. The template is provided as is, without warranty.
+Holiday Lair is a generic holiday theme. It isn't affiliated with or endorsed by Home Assistant, the Open Home Foundation, any card author, or any film, book or brand.
 
-[Holiday Lair build notes on Forkthis](https://forkthis.ai/holiday-lair/)
+[Holiday Lair on forkthis](https://forkthis.ai/holiday-lair/)
