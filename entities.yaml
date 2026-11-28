@@ -1,0 +1,201 @@
+# Holiday Lair sample entities. Copy to my-entities.yaml and put your own ID after each colon.
+# A line left unchanged keeps the sample ID. Then run:
+#   python3 tools/rename.py my-entities.yaml dashboard.yaml > my-dashboard.yaml
+
+# ── Rooms on the home screen and Lights
+light.family_room_bar: light.family_room_bar
+light.family_room_main: light.family_room_main
+light.family_room_pendants: light.family_room_pendants
+light.family_room_shelves: light.family_room_shelves
+light.family_room_track: light.family_room_track
+light.kitchen_island: light.kitchen_island
+light.kitchen_main: light.kitchen_main
+light.kitchen_shelves: light.kitchen_shelves
+light.living_room_lamp: light.living_room_lamp
+light.living_room_main: light.living_room_main
+
+# ── Outside lights
+light.backyard_floodlight: light.backyard_floodlight
+light.bedroom_patio: light.bedroom_patio
+light.courtyard: light.courtyard
+light.driveway: light.driveway
+light.front_porch: light.front_porch
+light.garden_trees: light.garden_trees
+light.patio: light.patio
+light.patio_tv: light.patio_tv
+light.pool: light.pool
+light.porch: light.porch
+
+# ── More lights: bedrooms, halls, offices and dining
+light.dining_main: light.dining_main
+light.dining_spots: light.dining_spots
+light.entry_left: light.entry_left
+light.entry_right: light.entry_right
+light.garage_entry: light.garage_entry
+light.garage_main: light.garage_main
+light.guest_bedroom_main: light.guest_bedroom_main
+light.hallway_back: light.hallway_back
+light.hallway_front: light.hallway_front
+light.office_main: light.office_main
+light.primary_bedroom_main: light.primary_bedroom_main
+light.primary_bedside_left: light.primary_bedside_left
+light.primary_bedside_right: light.primary_bedside_right
+light.studio_accent: light.studio_accent
+light.studio_main: light.studio_main
+
+# ── Holiday trees and whole-house groups
+light.tree_living_room: light.tree_living_room
+light.tree_patio: light.tree_patio
+light.tree_bedroom: light.tree_bedroom
+light.tree_hallway: light.tree_hallway
+light.all_lights: light.all_lights
+light.holiday_trees: light.holiday_trees
+
+# ── Security: alarm, locks, doors, safety sensors and their batteries
+alarm_control_panel.home_alarm: alarm_control_panel.home_alarm
+binary_sensor.back_door: binary_sensor.back_door
+binary_sensor.back_door_tamper: binary_sensor.back_door_tamper
+binary_sensor.bathroom_leak: binary_sensor.bathroom_leak
+binary_sensor.entryway_keypad_tamper: binary_sensor.entryway_keypad_tamper
+binary_sensor.family_room_door: binary_sensor.family_room_door
+binary_sensor.family_room_door_tamper: binary_sensor.family_room_door_tamper
+binary_sensor.family_room_motion_tamper: binary_sensor.family_room_motion_tamper
+binary_sensor.front_door: binary_sensor.front_door
+binary_sensor.front_door_tamper: binary_sensor.front_door_tamper
+binary_sensor.garage_door: binary_sensor.garage_door
+binary_sensor.garage_door_tamper: binary_sensor.garage_door_tamper
+binary_sensor.garage_keypad_tamper: binary_sensor.garage_keypad_tamper
+binary_sensor.kitchen_glass_break: binary_sensor.kitchen_glass_break
+binary_sensor.kitchen_glass_break_tamper: binary_sensor.kitchen_glass_break_tamper
+binary_sensor.kitchen_leak: binary_sensor.kitchen_leak
+binary_sensor.laundry_leak: binary_sensor.laundry_leak
+binary_sensor.patio_door: binary_sensor.patio_door
+binary_sensor.patio_door_tamper: binary_sensor.patio_door_tamper
+binary_sensor.range_extender_tamper: binary_sensor.range_extender_tamper
+binary_sensor.smoke_co_listener_co: binary_sensor.smoke_co_listener_co
+binary_sensor.smoke_co_listener_smoke: binary_sensor.smoke_co_listener_smoke
+binary_sensor.smoke_co_listener_tamper: binary_sensor.smoke_co_listener_tamper
+binary_sensor.studio_motion_tamper: binary_sensor.studio_motion_tamper
+binary_sensor.water_heater_leak: binary_sensor.water_heater_leak
+lock.back_door: lock.back_door
+lock.front_door: lock.front_door
+sensor.back_door_battery: sensor.back_door_battery
+sensor.bathroom_leak_battery: sensor.bathroom_leak_battery
+sensor.entryway_keypad_battery: sensor.entryway_keypad_battery
+sensor.family_room_door_battery: sensor.family_room_door_battery
+sensor.family_room_motion_battery: sensor.family_room_motion_battery
+sensor.front_door_battery: sensor.front_door_battery
+sensor.garage_door_battery: sensor.garage_door_battery
+sensor.garage_keypad_battery: sensor.garage_keypad_battery
+sensor.kitchen_glass_break_battery: sensor.kitchen_glass_break_battery
+sensor.kitchen_leak_battery: sensor.kitchen_leak_battery
+sensor.laundry_leak_battery: sensor.laundry_leak_battery
+sensor.patio_door_battery: sensor.patio_door_battery
+sensor.range_extender_battery: sensor.range_extender_battery
+sensor.smoke_co_listener_battery: sensor.smoke_co_listener_battery
+sensor.studio_motion_battery: sensor.studio_motion_battery
+sensor.water_heater_leak_battery: sensor.water_heater_leak_battery
+
+# ── Climate and air quality
+climate.bedroom: climate.bedroom
+climate.living_room: climate.living_room
+sensor.air_bedroom_battery: sensor.air_bedroom_battery
+sensor.air_bedroom_carbon_dioxide: sensor.air_bedroom_carbon_dioxide
+sensor.air_bedroom_volatile_organic_compounds_parts: sensor.air_bedroom_volatile_organic_compounds_parts
+sensor.air_living_battery: sensor.air_living_battery
+sensor.air_living_carbon_dioxide: sensor.air_living_carbon_dioxide
+sensor.air_living_pm2_5: sensor.air_living_pm2_5
+sensor.air_living_radon: sensor.air_living_radon
+sensor.air_living_volatile_organic_compounds_parts: sensor.air_living_volatile_organic_compounds_parts
+weather.forecast_home: weather.forecast_home
+
+# ── Music: speakers and Music Assistant players (the _ma players)
+media_player.bedroom: media_player.bedroom
+media_player.bedroom_patio: media_player.bedroom_patio
+media_player.bedroom_sonos: media_player.bedroom_sonos
+media_player.ceiling: media_player.ceiling
+media_player.ceiling_ma: media_player.ceiling_ma
+media_player.family_room: media_player.family_room
+media_player.garage: media_player.garage
+media_player.guest: media_player.guest
+media_player.living_room: media_player.living_room
+media_player.living_room_ma: media_player.living_room_ma
+media_player.patio: media_player.patio
+media_player.pool: media_player.pool
+media_player.pool_and_family_room: media_player.pool_and_family_room
+media_player.pool_and_patio: media_player.pool_and_patio
+media_player.portable: media_player.portable
+media_player.portable_sonos: media_player.portable_sonos
+media_player.unnamed_room: media_player.unnamed_room
+media_player.unnamed_room_3: media_player.unnamed_room_3
+media_player.unnamed_room_4: media_player.unnamed_room_4
+media_player.unnamed_room_5: media_player.unnamed_room_5
+media_player.unnamed_room_6: media_player.unnamed_room_6
+
+# ── Cameras (detection sensors follow camera_prefixes below)
+camera.backyard: camera.backyard
+camera.bedroom_patio: camera.bedroom_patio
+camera.doorbell: camera.doorbell
+camera.driveway: camera.driveway
+camera.front: camera.front
+camera.pool_east: camera.pool_east
+camera.pool_west: camera.pool_west
+camera.side_north: camera.side_north
+camera.side_north_back: camera.side_north_back
+camera.side_south: camera.side_south
+
+# ── Scenes and scripts
+scene.arriving_home: scene.arriving_home
+scene.bedside: scene.bedside
+scene.bedtime: scene.bedtime
+scene.chill: scene.chill
+scene.courtyard_arctic_aurora: scene.courtyard_arctic_aurora
+scene.courtyard_christmas_patio: scene.courtyard_christmas_patio
+scene.courtyard_dimmed: scene.courtyard_dimmed
+scene.courtyard_midwinter: scene.courtyard_midwinter
+scene.courtyard_relax: scene.courtyard_relax
+scene.courtyard_snow_capped: scene.courtyard_snow_capped
+scene.driveway_bright: scene.driveway_bright
+scene.driveway_christmas_driveway: scene.driveway_christmas_driveway
+scene.driveway_relax: scene.driveway_relax
+scene.movie_night: scene.movie_night
+scene.party: scene.party
+scene.patio_tv_christmas: scene.patio_tv_christmas
+script.alarm_toggle_home: script.alarm_toggle_home
+script.chill_mode: script.chill_mode
+script.garden_trees_holiday: script.garden_trees_holiday
+
+# ── Helpers from packages/holiday-lair.yaml (keep these unless you rename them there too)
+input_select.mobile_camera_feed: input_select.mobile_camera_feed
+input_select.music_room: input_select.music_room
+
+# ── Everything else
+sensor.back_door_battery_2: sensor.back_door_battery_2
+sensor.front_door_battery_2: sensor.front_door_battery_2
+
+camera_prefixes:
+  # Each camera's sensors are named <prefix>_person, <prefix>_vehicle, <prefix>_motion and so on,
+  # and its record switch <prefix>_record. Reolink, UniFi Protect and Frigate all follow this pattern.
+  front: front
+  doorbell: doorbell
+  driveway: driveway
+  pool_east: pool_east
+  pool_west: pool_west
+  backyard: backyard
+  side_north: side_north
+  side_north_back: side_north_back
+  side_south: side_south
+  bedroom_patio: bedroom_patio
+
+labels:
+  # On-screen text. Change the right side to rename a room or scene everywhere it appears.
+  "Family Room": "Family Room"
+  "Family room": "Family room"
+  "Movie Night": "Movie Night"
+  "Studio": "Studio"
+
+remove:
+  # Devices you don't have. List the sample IDs here and they disappear from every screen and count.
+  # For a camera, list its camera entity; its detection badges go with it.
+  # - camera.side_south
+  # - binary_sensor.patio_door
