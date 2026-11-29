@@ -624,7 +624,7 @@ views:
     view_layout:
       grid-column: 1 / -1
     custom_fields:
-      m: '[[[ const _M=["media_player.patio", "media_player.portable", "media_player.bedroom_patio", "media_player.family_room", "media_player.pool", "media_player.garage", "media_player.ceiling_ma", "media_player.pool_and_patio", "media_player.pool_and_family_room"];const p=_M.find(e=>states[e]&&states[e].state===''playing'');if(!p)return '''';const a=states[p].attributes;const pic=a.entity_picture||'''';const who=(a.friendly_name||'''').replace(/ ?speakers?$/i,'''');return `<div class=''mn''><div class=''art'' style="${pic?`background-image:url(''${pic}'')`:''''}">${pic?'''':`<ha-icon icon=''mdi:music-note''></ha-icon>`}</div><div class=''tx''><b>${a.media_title||''Playing''}</b><i>${[a.media_artist,who].filter(Boolean).join('', '')}</i></div></div>`; ]]]'
+      m: '[[[ const _M=["media_player.unnamed_room_5", "media_player.portable_sonos", "media_player.unnamed_room_6", "media_player.unnamed_room_3", "media_player.unnamed_room", "media_player.garage", "media_player.ceiling", "media_player.pool_and_patio", "media_player.pool_and_family_room"];const p=_M.find(e=>states[e]&&states[e].state===''playing'');if(!p)return '''';const a=states[p].attributes;const pic=a.entity_picture||'''';const who=(a.friendly_name||'''').replace(/ ?speakers?$/i,'''');return `<div class=''mn''><div class=''art'' style="${pic?`background-image:url(''${pic}'')`:''''}">${pic?'''':`<ha-icon icon=''mdi:music-note''></ha-icon>`}</div><div class=''tx''><b>${a.media_title||''Playing''}</b><i>${[a.media_artist,who].filter(Boolean).join('', '')}</i></div></div>`; ]]]'
       btn:
         card:
           type: custom:button-card
@@ -657,7 +657,7 @@ views:
             service: media_player.media_pause
             haptic: light
             service_data:
-              entity_id: '[[[ const _L=["lock.front_door", "lock.back_door"];const _open=_L.filter(e=>states[e]&&[''unlocked'',''jammed'',''open'',''unlocking''].includes(states[e].state));const _M=["media_player.patio", "media_player.portable", "media_player.bedroom_patio", "media_player.family_room", "media_player.pool", "media_player.garage", "media_player.ceiling_ma", "media_player.pool_and_patio", "media_player.pool_and_family_room"];const _play=_M.find(e=>states[e]&&states[e].state===''playing'');const _n=(_open.length?1:0)+(_play?1:0);return _play||_M[0]; ]]]'
+              entity_id: '[[[ const _L=["lock.front_door", "lock.back_door"];const _open=_L.filter(e=>states[e]&&[''unlocked'',''jammed'',''open'',''unlocking''].includes(states[e].state));const _M=["media_player.unnamed_room_5", "media_player.portable_sonos", "media_player.unnamed_room_6", "media_player.unnamed_room_3", "media_player.unnamed_room", "media_player.garage", "media_player.ceiling", "media_player.pool_and_patio", "media_player.pool_and_family_room"];const _play=_M.find(e=>states[e]&&states[e].state===''playing'');const _n=(_open.length?1:0)+(_play?1:0);return _play||_M[0]; ]]]'
     styles:
       card:
       - background: none
@@ -666,7 +666,7 @@ views:
       - padding: '0'
       - border-radius: '0'
       - overflow: visible
-      - display: '[[[ const _M=["media_player.patio", "media_player.portable", "media_player.bedroom_patio", "media_player.family_room", "media_player.pool", "media_player.garage", "media_player.ceiling_ma", "media_player.pool_and_patio", "media_player.pool_and_family_room"];const p=_M.find(e=>states[e]&&states[e].state===''playing'');return p?''block'':''none''; ]]]'
+      - display: '[[[ const _M=["media_player.unnamed_room_5", "media_player.portable_sonos", "media_player.unnamed_room_6", "media_player.unnamed_room_3", "media_player.unnamed_room", "media_player.garage", "media_player.ceiling", "media_player.pool_and_patio", "media_player.pool_and_family_room"];const p=_M.find(e=>states[e]&&states[e].state===''playing'');return p?''block'':''none''; ]]]'
       - position: fixed
       - left: 50%
       - transform: translateX(-50%)
@@ -910,7 +910,7 @@ views:
             states:
               Ceiling:
                 type: custom:mushroom-media-player-card
-                entity: media_player.ceiling_ma
+                entity: media_player.ceiling
                 icon_type: none
                 primary_info: none
                 secondary_info: none
@@ -926,7 +926,7 @@ views:
                   style: ha-card { background:none !important; border:none !important; box-shadow:none !important; padding:0 !important; --slider-color:var(--hl-accent); --slider-bg-color:var(--hl-chip); --rgb-state-media-player:var(--hl-accent-rgb); --mush-rgb-state-media-player:226,185,94; --rgb-primary-color:226,185,94; --mush-rgb-primary:226,185,94; --mush-control-height:40px; --mush-control-border-radius:14px; --rgb-disabled:244,240,228; --mush-rgb-disabled:244,240,228; --control-height:38px; --control-border-radius:14px; --icon-color:var(--hl-ink); --card-primary-color:var(--hl-ink); --secondary-text-color:var(--hl-mute); --primary-text-color:var(--hl-ink); }
               Living Room:
                 type: custom:mushroom-media-player-card
-                entity: media_player.living_room_ma
+                entity: media_player.living_room
                 icon_type: none
                 primary_info: none
                 secondary_info: none
@@ -942,7 +942,7 @@ views:
                   style: ha-card { background:none !important; border:none !important; box-shadow:none !important; padding:0 !important; --slider-color:var(--hl-accent); --slider-bg-color:var(--hl-chip); --rgb-state-media-player:var(--hl-accent-rgb); --mush-rgb-state-media-player:226,185,94; --rgb-primary-color:226,185,94; --mush-rgb-primary:226,185,94; --mush-control-height:40px; --mush-control-border-radius:14px; --rgb-disabled:244,240,228; --mush-rgb-disabled:244,240,228; --control-height:38px; --control-border-radius:14px; --icon-color:var(--hl-ink); --card-primary-color:var(--hl-ink); --secondary-text-color:var(--hl-mute); --primary-text-color:var(--hl-ink); }
               Family:
                 type: custom:mushroom-media-player-card
-                entity: media_player.family_room
+                entity: media_player.unnamed_room_3
                 icon_type: none
                 primary_info: none
                 secondary_info: none
@@ -958,7 +958,7 @@ views:
                   style: ha-card { background:none !important; border:none !important; box-shadow:none !important; padding:0 !important; --slider-color:var(--hl-accent); --slider-bg-color:var(--hl-chip); --rgb-state-media-player:var(--hl-accent-rgb); --mush-rgb-state-media-player:226,185,94; --rgb-primary-color:226,185,94; --mush-rgb-primary:226,185,94; --mush-control-height:40px; --mush-control-border-radius:14px; --rgb-disabled:244,240,228; --mush-rgb-disabled:244,240,228; --control-height:38px; --control-border-radius:14px; --icon-color:var(--hl-ink); --card-primary-color:var(--hl-ink); --secondary-text-color:var(--hl-mute); --primary-text-color:var(--hl-ink); }
               Patio:
                 type: custom:mushroom-media-player-card
-                entity: media_player.patio
+                entity: media_player.unnamed_room_5
                 icon_type: none
                 primary_info: none
                 secondary_info: none
@@ -974,7 +974,7 @@ views:
                   style: ha-card { background:none !important; border:none !important; box-shadow:none !important; padding:0 !important; --slider-color:var(--hl-accent); --slider-bg-color:var(--hl-chip); --rgb-state-media-player:var(--hl-accent-rgb); --mush-rgb-state-media-player:226,185,94; --rgb-primary-color:226,185,94; --mush-rgb-primary:226,185,94; --mush-control-height:40px; --mush-control-border-radius:14px; --rgb-disabled:244,240,228; --mush-rgb-disabled:244,240,228; --control-height:38px; --control-border-radius:14px; --icon-color:var(--hl-ink); --card-primary-color:var(--hl-ink); --secondary-text-color:var(--hl-mute); --primary-text-color:var(--hl-ink); }
               Pool:
                 type: custom:mushroom-media-player-card
-                entity: media_player.pool
+                entity: media_player.unnamed_room
                 icon_type: none
                 primary_info: none
                 secondary_info: none
@@ -1006,7 +1006,7 @@ views:
                   style: ha-card { background:none !important; border:none !important; box-shadow:none !important; padding:0 !important; --slider-color:var(--hl-accent); --slider-bg-color:var(--hl-chip); --rgb-state-media-player:var(--hl-accent-rgb); --mush-rgb-state-media-player:226,185,94; --rgb-primary-color:226,185,94; --mush-rgb-primary:226,185,94; --mush-control-height:40px; --mush-control-border-radius:14px; --rgb-disabled:244,240,228; --mush-rgb-disabled:244,240,228; --control-height:38px; --control-border-radius:14px; --icon-color:var(--hl-ink); --card-primary-color:var(--hl-ink); --secondary-text-color:var(--hl-mute); --primary-text-color:var(--hl-ink); }
               Bedroom:
                 type: custom:mushroom-media-player-card
-                entity: media_player.bedroom
+                entity: media_player.unnamed_room_4
                 icon_type: none
                 primary_info: none
                 secondary_info: none
@@ -1022,7 +1022,7 @@ views:
                   style: ha-card { background:none !important; border:none !important; box-shadow:none !important; padding:0 !important; --slider-color:var(--hl-accent); --slider-bg-color:var(--hl-chip); --rgb-state-media-player:var(--hl-accent-rgb); --mush-rgb-state-media-player:226,185,94; --rgb-primary-color:226,185,94; --mush-rgb-primary:226,185,94; --mush-control-height:40px; --mush-control-border-radius:14px; --rgb-disabled:244,240,228; --mush-rgb-disabled:244,240,228; --control-height:38px; --control-border-radius:14px; --icon-color:var(--hl-ink); --card-primary-color:var(--hl-ink); --secondary-text-color:var(--hl-mute); --primary-text-color:var(--hl-ink); }
               Guest:
                 type: custom:mushroom-media-player-card
-                entity: media_player.guest
+                entity: media_player.bedroom_sonos
                 icon_type: none
                 primary_info: none
                 secondary_info: none
@@ -1038,7 +1038,7 @@ views:
                   style: ha-card { background:none !important; border:none !important; box-shadow:none !important; padding:0 !important; --slider-color:var(--hl-accent); --slider-bg-color:var(--hl-chip); --rgb-state-media-player:var(--hl-accent-rgb); --mush-rgb-state-media-player:226,185,94; --rgb-primary-color:226,185,94; --mush-rgb-primary:226,185,94; --mush-control-height:40px; --mush-control-border-radius:14px; --rgb-disabled:244,240,228; --mush-rgb-disabled:244,240,228; --control-height:38px; --control-border-radius:14px; --icon-color:var(--hl-ink); --card-primary-color:var(--hl-ink); --secondary-text-color:var(--hl-mute); --primary-text-color:var(--hl-ink); }
               Bedroom Patio:
                 type: custom:mushroom-media-player-card
-                entity: media_player.bedroom_patio
+                entity: media_player.unnamed_room_6
                 icon_type: none
                 primary_info: none
                 secondary_info: none
@@ -1054,7 +1054,7 @@ views:
                   style: ha-card { background:none !important; border:none !important; box-shadow:none !important; padding:0 !important; --slider-color:var(--hl-accent); --slider-bg-color:var(--hl-chip); --rgb-state-media-player:var(--hl-accent-rgb); --mush-rgb-state-media-player:226,185,94; --rgb-primary-color:226,185,94; --mush-rgb-primary:226,185,94; --mush-control-height:40px; --mush-control-border-radius:14px; --rgb-disabled:244,240,228; --mush-rgb-disabled:244,240,228; --control-height:38px; --control-border-radius:14px; --icon-color:var(--hl-ink); --card-primary-color:var(--hl-ink); --secondary-text-color:var(--hl-mute); --primary-text-color:var(--hl-ink); }
               Portable:
                 type: custom:mushroom-media-player-card
-                entity: media_player.portable
+                entity: media_player.portable_sonos
                 icon_type: none
                 primary_info: none
                 secondary_info: none
@@ -1566,6 +1566,65 @@ views:
           s:
           - width: 100%
       extra_styles: '*{box-sizing:border-box}ha-card{-webkit-tap-highlight-color:transparent;transition:transform .16s cubic-bezier(.2,.8,.2,1)}.sec{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.sec h2{margin:0;font:650 20px/1.2 Grandstander, -apple-system, system-ui, sans-serif;letter-spacing:-.015em;color:var(--hl-ink)}.sec span{font:500 15.5px/1.2 Hanken Grotesk, -apple-system, system-ui, sans-serif;color:var(--hl-mute);text-align:right}'
+    - type: custom:button-card
+      template:
+      - wl_lm_base
+      - wl_lm_trig
+      entity: input_select.music_room
+      show_icon: false
+      show_name: false
+      show_state: false
+      tap_action:
+        action: none
+      hold_action:
+        action: none
+      double_tap_action:
+        action: none
+      custom_fields:
+        s: |-
+          [[[ const M=variables.M;
+          if(!(hass.services.music_assistant||{}).search)return '';
+          const W=window.wlMS=window.wlMS||{};W.M=M;
+          W.hass=()=>document.querySelector('home-assistant').hass;
+          W.toast=(t)=>document.querySelector('home-assistant').dispatchEvent(new CustomEvent('hass-notification',{detail:{message:t}}));
+          W.esc=(t)=>String(t==null?'':t).replace(/[&<>"']/g,(c)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+          W.plat=(e)=>((W.hass().entities||{})[e]||{}).platform;
+          W.eid=async()=>{if(W.e)return W.e;const h=W.hass();const id=W.M.R.map(r=>r.ma).find(x=>W.plat(x)==='music_assistant')||Object.keys(h.entities||{}).find(x=>W.plat(x)==='music_assistant');
+           const r=await h.callWS({type:'config/entity_registry/get',entity_id:id});W.e=r.config_entry_id;return W.e};
+          W.type=(inp)=>{clearTimeout(W.tm);inp.closest('.sr').querySelector('.x').style.display=inp.value?'flex':'none';W.tm=setTimeout(()=>W.go(inp),450)};
+          W.clear=(b)=>{const r=b.closest('.sr');const inp=r.querySelector('input');inp.value='';b.style.display='none';r.querySelector('.res').innerHTML='';W.n=(W.n||0)+1;inp.focus()};
+          W.go=async(inp)=>{clearTimeout(W.tm);const res=inp.closest('.sr').querySelector('.res');const q=inp.value.trim();const n=W.n=(W.n||0)+1;
+           if(q.length<2){res.innerHTML='';return}
+           res.innerHTML='<div class="msg">Searching</div>';
+           try{const eid=await W.eid();const r=await W.hass().callWS({type:'call_service',domain:'music_assistant',service:'search',service_data:{config_entry_id:eid,name:q,limit:4,media_type:['track','album','playlist']},return_response:true});
+            if(n!==W.n)return;const d=(r&&r.response)||{};
+            const G=[['tracks','track','Song','mdi:music-note'],['albums','album','Album','mdi:album'],['playlists','playlist','Playlist','mdi:playlist-music']];
+            let h='';for(const g of G){for(const x of (d[g[0]]||[])){if(!x||!x.uri)continue;const by=Array.isArray(x.artists)?x.artists.map(a=>a&&a.name).filter(Boolean).slice(0,2).join(', '):'';
+             h+='<button type="button" class="row" data-uri="'+W.esc(x.uri)+'" data-type="'+g[1]+'" data-name="'+W.esc(x.name)+'" onclick="window.wlMS.play(this)"><ha-icon icon="'+g[3]+'"></ha-icon><span class="t"><span class="n">'+W.esc(x.name)+'</span><span class="k">'+g[2]+(by?' by '+W.esc(by):'')+'</span></span><ha-icon class="pl" icon="mdi:play"></ha-icon></button>'}}
+            res.innerHTML=h||'<div class="msg">Nothing found for that. Try another name.</div>';
+           }catch(e){if(n===W.n)res.innerHTML='<div class="msg">Search is not available right now. Try again in a moment.</div>'}};
+          W.play=(el)=>{const M=W.M;const nm=el.dataset.name;const where=M.names.join(' + ');const uri=el.dataset.uri;const ty=el.dataset.type;const id=uri.split('/').pop();
+           const viaMA=()=>W.hass().callService('music_assistant','play_media',{media_id:uri,media_type:ty,enqueue:'replace'},{entity_id:M.EL},false);
+           const sonos=/^spotify/.test(uri)&&M.elRoom.n&&W.plat(M.elRoom.n)==='sonos'&&/^[A-Za-z0-9]+$/.test(id);
+           (sonos?W.hass().callService('media_player','play_media',{media_content_id:'https://open.spotify.com/'+ty+'/'+id,media_content_type:'music'},{entity_id:M.elRoom.n},false).catch(viaMA):viaMA())
+            .then(()=>W.toast('Playing '+nm+' on '+where+'.')).catch(()=>W.toast('Could not play '+nm+' on '+where+'. Check the speaker is online and try again.'))};
+          return `<div class="sr" onclick="event.stopPropagation()" onmousedown="event.stopPropagation()" onmouseup="event.stopPropagation()" ontouchstart="event.stopPropagation()" ontouchend="event.stopPropagation()" onpointerdown="event.stopPropagation()" onpointerup="event.stopPropagation()" onkeydown="event.stopPropagation()" onkeyup="event.stopPropagation()"><form class="bar" onsubmit="event.preventDefault();const i=this.querySelector('input');window.wlMS.go(i);i.blur();return false"><ha-icon icon="mdi:magnify"></ha-icon><input type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search songs, albums, playlists" aria-label="Search music" oninput="window.wlMS.type(this)"><button type="button" class="x" aria-label="Clear search" onclick="window.wlMS.clear(this)"><ha-icon icon="mdi:close"></ha-icon></button></form><div class="res" aria-live="polite"></div></div>`; ]]]
+      styles:
+        card:
+        - background: transparent
+        - border: none
+        - box-shadow: none
+        - padding: '[[[ return (hass.services.music_assistant||{}).search?"8px 4px 8px":"0" ]]]'
+        - cursor: default
+        - overflow: visible
+        grid:
+        - grid-template-areas: '"s"'
+        - grid-template-columns: 1fr
+        custom_fields:
+          s:
+          - width: 100%
+          - overflow: visible
+      extra_styles: '*{box-sizing:border-box}ha-card{-webkit-tap-highlight-color:transparent}.sr{width:100%;text-align:left;font-family:Hanken Grotesk, -apple-system, system-ui, sans-serif;white-space:normal;pointer-events:auto}.sr *{pointer-events:auto}.bar input{-webkit-user-select:text;user-select:text}.bar{display:flex;align-items:center;gap:10px;height:54px;padding:0 8px 0 16px;margin:0;border-radius:18px;background:var(--hl-card);color:var(--hl-mute)}.bar:focus-within{box-shadow:0 0 0 2px var(--hl-accent)}.bar ha-icon{--mdc-icon-size:22px;width:22px;height:22px;display:inline-flex;flex:none}.bar input{flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;color:var(--hl-ink);font:500 17px/1.2 Hanken Grotesk, -apple-system, system-ui, sans-serif;padding:0;margin:0;-webkit-appearance:none;appearance:none}.bar input::placeholder{color:var(--hl-mute);opacity:1}.bar input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}.x{display:none;flex:none;width:40px;height:40px;border:0;border-radius:50%;background:var(--hl-chip);color:var(--hl-ink);align-items:center;justify-content:center;padding:0;cursor:pointer}.res{display:flex;flex-direction:column;gap:6px}.res:not(:empty){margin-top:8px}.row{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:8px 10px 8px 14px;border:0;border-radius:18px;background:var(--hl-card);color:var(--hl-ink);text-align:left;font-family:Hanken Grotesk, -apple-system, system-ui, sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .16s cubic-bezier(.2,.8,.2,1)}.row:active{transform:scale(.97)}.row:focus-visible,.x:focus-visible{outline:2px solid var(--hl-accent);outline-offset:2px}.row>ha-icon{--mdc-icon-size:22px;width:22px;height:22px;display:inline-flex;flex:none;color:var(--hl-accent)}.row .pl{width:40px;height:40px;border-radius:50%;background:var(--hl-chip);color:var(--hl-ink);align-items:center;justify-content:center}.t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.n{font-size:16.5px;line-height:20px;font-weight:650;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.k{font-size:14.5px;line-height:18px;color:var(--hl-mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.msg{padding:12px 6px 4px;font-size:15.5px;line-height:20px;color:var(--hl-mute)}@media (prefers-reduced-motion:reduce){.row{transition:none}}'
     - type: custom:layout-card
       layout_type: custom:grid-layout
       layout:
@@ -10764,7 +10823,7 @@ views:
 button_card_templates:
   wl_lm_base:
     variables:
-      M: '[[[ const R=[{"o": "Ceiling", "l": "Ceiling", "s": "Whole room", "i": "mdi:speaker-multiple", "ma": "media_player.ceiling_ma", "n": "media_player.ceiling"}, {"o": "Living Room", "l": "Living Room", "s": "Beam", "i": "mdi:soundbar", "ma": "media_player.living_room_ma", "n": "media_player.living_room"}, {"o": "Family", "l": "Family", "s": "Speakers", "i": "mdi:sofa", "ma": "media_player.family_room", "n": "media_player.unnamed_room_3"}, {"o": "Patio", "l": "Patio", "s": "Playbar", "i": "mdi:soundbar", "ma": "media_player.patio", "n": "media_player.unnamed_room_5"}, {"o": "Pool", "l": "Pool", "s": "Speakers", "i": "mdi:pool", "ma": "media_player.pool", "n": "media_player.unnamed_room"}, {"o": "Gym", "l": "Gym", "s": "Garage", "i": "mdi:dumbbell", "ma": "media_player.garage", "n": "media_player.garage"}, {"o": "Bedroom", "l": "Bedroom", "s": "Beam", "i": "mdi:bed-king-outline", "ma": "media_player.bedroom", "n": "media_player.unnamed_room_4"}, {"o": "Guest", "l": "Guest", "s": "Beam", "i": "mdi:bed-outline", "ma": "media_player.guest", "n": "media_player.bedroom_sonos"}, {"o": "Bedroom Patio", "l": "Bed Patio", "s": "Play:1", "i": "mdi:flower-outline", "ma": "media_player.bedroom_patio", "n": "media_player.unnamed_room_6"}, {"o": "Portable", "l": "Portable", "s": "Portable", "i": "mdi:speaker-bluetooth", "ma": "media_player.portable", "n": "media_player.portable_sonos"}, {"o": "Pool + Patio", "l": "Pool + Patio", "s": "Group", "i": "mdi:speaker-multiple", "ma": "media_player.pool_and_patio", "n": null}, {"o": "Pool + Family", "l": "Pool + Family", "s": "Group", "i": "mdi:speaker-multiple", "ma": "media_player.pool_and_family_room", "n": null}];const S=(e)=>e?states[e]:null;const act=(s)=>!!(s&&[''playing'',''paused'',''buffering''].includes(s.state)&&s.attributes.media_title);const pick=(r)=>{const ma=S(r.ma),n=S(r.n);if(act(ma)&&ma.state===''playing'')return ma;if(act(n))return n;if(act(ma))return ma;return ma||n};const selO=(states[''input_select.music_room'']||{state:''''}).state;const room=R.find(x=>x.o===selO)||R[0];const gm=(r)=>{const s=r&&r.n?S(r.n):null;return (s&&s.attributes.group_members)||[]};const byN=(n)=>R.find(x=>x.n===n);const g0=gm(room);const lr=(g0.length>1&&byN(g0[0]))||room;const EL=lr.ma;const members=(g0.length>1?g0:[]).filter(x=>x!==lr.n).map(n=>(byN(n)||{}).ma).filter(Boolean);const elRoom=R.find(x=>x.ma===EL)||room;const isTV=(d)=>!!(d&&(d.attributes.source===''TV''||/^TV/.test(d.attributes.media_title||'''')));const music=(r)=>{const d=pick(r);return act(d)&&!isTV(d)};const ctl=pick(elRoom);const live=music(elRoom);const names=[elRoom.l].concat(members.map(x=>{const f=R.find(y=>y.ma===x);return f?f.l:x.split(''.'')[1]}));return {R,S,act,pick,room,selO,EL,members,elRoom,isTV,music,ctl,live,names}; ]]]'
+      M: '[[[ const R=[{"o": "Ceiling", "l": "Ceiling", "s": "Whole room", "i": "mdi:speaker-multiple", "ma": "media_player.ceiling_ma", "n": "media_player.ceiling"}, {"o": "Living Room", "l": "Living Room", "s": "Beam", "i": "mdi:soundbar", "ma": "media_player.living_room_ma", "n": "media_player.living_room"}, {"o": "Family", "l": "Family", "s": "Speakers", "i": "mdi:sofa", "ma": "media_player.family_room", "n": "media_player.unnamed_room_3"}, {"o": "Patio", "l": "Patio", "s": "Playbar", "i": "mdi:soundbar", "ma": "media_player.patio", "n": "media_player.unnamed_room_5"}, {"o": "Pool", "l": "Pool", "s": "Speakers", "i": "mdi:pool", "ma": "media_player.pool", "n": "media_player.unnamed_room"}, {"o": "Gym", "l": "Gym", "s": "Garage", "i": "mdi:dumbbell", "ma": "media_player.garage", "n": "media_player.garage"}, {"o": "Bedroom", "l": "Bedroom", "s": "Beam", "i": "mdi:bed-king-outline", "ma": "media_player.bedroom", "n": "media_player.unnamed_room_4"}, {"o": "Guest", "l": "Guest", "s": "Beam", "i": "mdi:bed-outline", "ma": "media_player.guest", "n": "media_player.bedroom_sonos"}, {"o": "Bedroom Patio", "l": "Bed Patio", "s": "Play:1", "i": "mdi:flower-outline", "ma": "media_player.bedroom_patio", "n": "media_player.unnamed_room_6"}, {"o": "Portable", "l": "Portable", "s": "Portable", "i": "mdi:speaker-bluetooth", "ma": "media_player.portable", "n": "media_player.portable_sonos"}, {"o": "Pool + Patio", "l": "Pool + Patio", "s": "Group", "i": "mdi:speaker-multiple", "ma": "media_player.pool_and_patio", "n": null}, {"o": "Pool + Family", "l": "Pool + Family", "s": "Group", "i": "mdi:speaker-multiple", "ma": "media_player.pool_and_family_room", "n": null}];const S=(e)=>e?states[e]:null;const act=(s)=>!!(s&&[''playing'',''paused'',''buffering''].includes(s.state)&&s.attributes.media_title);const pick=(r)=>{const ma=S(r.ma),n=S(r.n);if(act(ma)&&ma.attributes.app_id===''music_assistant'')return ma;if(n&&n.state!==''unavailable'')return n;return ma||n};const selO=(states[''input_select.music_room'']||{state:''''}).state;const room=R.find(x=>x.o===selO)||R[0];const gm=(r)=>{const s=r&&r.n?S(r.n):null;return (s&&s.attributes.group_members)||[]};const byN=(n)=>R.find(x=>x.n===n);const g0=gm(room);const lr=(g0.length>1&&byN(g0[0]))||room;const EL=lr.ma;const members=(g0.length>1?g0:[]).filter(x=>x!==lr.n).map(n=>(byN(n)||{}).ma).filter(Boolean);const elRoom=R.find(x=>x.ma===EL)||room;const isTV=(d)=>!!(d&&(d.attributes.source===''TV''||/^TV/.test(d.attributes.media_title||'''')));const music=(r)=>{const d=pick(r);return act(d)&&!isTV(d)};const ctl=pick(elRoom);const live=music(elRoom);const names=[elRoom.l].concat(members.map(x=>{const f=R.find(y=>y.ma===x);return f?f.l:x.split(''.'')[1]}));return {R,S,act,pick,room,selO,EL,members,elRoom,isTV,music,ctl,live,names}; ]]]'
   wl_lm_trig:
     triggers_update:
     - input_select.music_room

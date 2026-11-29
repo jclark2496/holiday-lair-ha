@@ -20,7 +20,7 @@ It's my everyday dashboard, [Waterline](https://github.com/jclark2496/waterline-
 | **A room** | A photo of the room, an All switch, and a slider for each light. |
 | **Security** | Disarm, arm Home or arm Away. Both locks with their battery level. Every door with when it last opened or closed. Smoke, CO, glass break and water leak sensors in one row, and a list of sensor batteries that are running low. |
 | **Climate** | Two thermostats with separate heat-to and cool-to setpoints and mode buttons. Air quality for two rooms. |
-| **Music** | Album art, playback controls and volume. Tap speakers to add them to the group or take them out, and hold one to move the music there. Start a playlist on whatever is selected. |
+| **Music** | Album art, playback controls and volume. Tap speakers to add them to the group or take them out, and hold one to move the music there. Start a playlist on whatever is selected. Search for a song, album or playlist and tap a result to play it. |
 | **Scenes** | Moods that show when each was last used, holiday color scenes for each outdoor light, and whole-house buttons. |
 | **Cameras** | One large view over nine thumbnails, each with its latest detection ("Person · Now"). Tap a thumbnail to make it the large view. Quick buttons for the porch, driveway, floodlight, patio and front door. |
 
@@ -55,7 +55,7 @@ The screenshots come from a test instance with sample devices and a made-up user
 | [state-switch](https://github.com/thomasloven/lovelace-state-switch) | Swapping the volume slider per speaker | 1.9.6 |
 | [Kiosk Mode](https://github.com/NemesisRE/kiosk-mode) | Hiding the header on phones | 16.0.0 |
 
-Optional: [Music Assistant](https://music-assistant.io/), for playlists and moving music between speakers. Without it, play, pause, skip and volume still work.
+Optional: [Music Assistant](https://music-assistant.io/), for playlists, search and moving music between speakers. Without it, play, pause, skip and volume still work.
 
 ## Quickstart
 

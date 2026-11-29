@@ -8,7 +8,9 @@ Tested on Home Assistant 2026.11.2 with sample devices, using the card versions 
 
 In **HACS → Frontend**, install button-card, Bubble Card, Mushroom, layout-card, card-mod, auto-entities, state-switch and Kiosk Mode. HACS adds each one as a dashboard resource. Then refresh the browser. In the Companion app, go to **Settings → Companion app → Debugging → Reset frontend cache**.
 
-Music Assistant is optional. Without it, play, pause, skip and volume work on your regular speakers. You only need it to start playlists and move music from one speaker to another.
+Music Assistant is optional. Without it, play, pause, skip and volume work on your regular speakers. You need it to start playlists, move music from one speaker to another, and search.
+
+The search field on the Music pop-up appears once Music Assistant is installed, and it searches every music provider you've added there. A Spotify result on a Sonos speaker is sent to the speaker itself, which needs Spotify added in the Sonos app. Everything else plays through Music Assistant. Artists are left out of the results because a speaker can't play an artist.
 
 ## 2. Add the helpers
 
